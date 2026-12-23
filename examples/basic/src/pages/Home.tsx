@@ -1,20 +1,21 @@
 import { ReactHeadSafe } from '../../../../src';
+import { getPageUrl } from '../pageUrl';
 
 export default function Home() {
   return (
     <>
       <ReactHeadSafe
-        title="Home - React Head Safe Demo"
-        description="Welcome to React Head Safe - A CSR-only React head manager that prevents duplicate meta tags."
+        title="React Head Safe - Prevent duplicate meta tags in React SPAs"
+        description="A lightweight React component that manages title, meta, Open Graph, Twitter Card, and canonical tags in client-side rendered apps without duplicates."
         keywords="react, head, meta, seo, csr, home"
-        ogTitle="Home - React Head Safe Demo"
-        ogDescription="Welcome to React Head Safe - A CSR-only React head manager that prevents duplicate meta tags."
+        ogTitle="React Head Safe - Prevent duplicate meta tags in React SPAs"
+        ogDescription="A lightweight React component that manages title, meta, Open Graph, Twitter Card, and canonical tags in client-side rendered apps without duplicates."
         ogImage={`${window.location.origin}/logo.png`}
-        ogUrl={window.location.href}
+        ogUrl={getPageUrl()}
         ogType="website"
         ogSiteName="React Head Safe Demo"
         ogLocale="en_US"
-        canonicalUrl={window.location.href}
+        canonicalUrl={getPageUrl()}
         twitterSite="@reactheadsafe"
         twitterCreator="@umsungjun"
       />

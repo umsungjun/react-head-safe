@@ -1,4 +1,5 @@
 import { ReactHeadSafe } from '../../../../src';
+import { getPageUrl } from '../pageUrl';
 
 export default function Contact() {
   return (
@@ -10,11 +11,11 @@ export default function Contact() {
         ogTitle="Contact - React Head Safe Demo"
         ogDescription="Get in touch with the React Head Safe team. Report issues, suggest features, or contribute to the project."
         ogImage={`${window.location.origin}/logo.png`}
-        ogUrl={window.location.href}
+        ogUrl={getPageUrl()}
         ogType="website"
         ogSiteName="React Head Safe Demo"
         ogLocale="en_US"
-        canonicalUrl={window.location.href}
+        canonicalUrl={getPageUrl()}
         twitterSite="@reactheadsafe"
         twitterCreator="@umsungjun"
       />
