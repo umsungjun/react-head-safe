@@ -18,10 +18,10 @@ import { ReactHeadSafe } from 'react-head-safe';
 
 ## Behavior worth knowing
 
-- Tags already present in `index.html` are replaced, not duplicated.
+- A tag already present in `index.html` is replaced when the matching prop is set. Tags without a matching prop are left as they are.
 - Twitter Card tags are generated from the matching Open Graph props. `twitter:card` defaults to `summary_large_image`.
 - Tags inserted by an instance are removed when it unmounts. `document.title` is not restored.
-- A prop that becomes `undefined` or an empty string removes its tag.
+- A prop that becomes `undefined` or an empty string removes the tag it inserted. Exceptions: `title` keeps the previous document title, and `twitter:card` falls back to `summary_large_image` while any other Twitter tag is set.
 - This is for client-side rendering only. Crawlers that do not run JavaScript see only what is in `index.html`, so keep default tags there.
 
 ## Docs
