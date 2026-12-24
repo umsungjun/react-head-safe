@@ -1,4 +1,5 @@
 import { ReactHeadSafe } from '../../../../src';
+import { getPageUrl } from '../pageUrl';
 
 export default function About() {
   return (
@@ -10,11 +11,11 @@ export default function About() {
         ogTitle="About - React Head Safe Demo"
         ogDescription="Learn more about React Head Safe and how it solves the duplicate meta tag problem in CSR applications."
         ogImage={`${window.location.origin}/logo.png`}
-        ogUrl={window.location.href}
+        ogUrl={getPageUrl()}
         ogType="article"
         ogSiteName="React Head Safe Demo"
         ogLocale="en_US"
-        canonicalUrl={window.location.href}
+        canonicalUrl={getPageUrl()}
         twitterSite="@reactheadsafe"
         twitterCreator="@umsungjun"
       />

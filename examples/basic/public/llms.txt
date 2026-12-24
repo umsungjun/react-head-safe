@@ -1,0 +1,32 @@
+# react-head-safe
+
+> A React component that sets the document title, meta, Open Graph, Twitter Card, robots, and canonical tags in client-side rendered apps without leaving duplicates. Zero dependencies, MIT, React 17 to 19.
+
+Install: `npm install react-head-safe`
+
+```tsx
+import { ReactHeadSafe } from 'react-head-safe';
+
+<ReactHeadSafe
+  title="My Page"
+  description="Page description"
+  ogTitle="My Page"
+  ogImage="https://example.com/image.jpg"
+  canonicalUrl="https://example.com/page"
+/>;
+```
+
+## Behavior worth knowing
+
+- A tag already present in `index.html` is replaced when the matching prop is set. Tags without a matching prop are left as they are.
+- Twitter Card tags are generated from the matching Open Graph props. `twitter:card` defaults to `summary_large_image`.
+- Tags inserted by an instance are removed when it unmounts. `document.title` is not restored.
+- A prop that becomes `undefined` or an empty string removes the tag it inserted. Exceptions: `title` keeps the previous document title, and `twitter:card` falls back to `summary_large_image` while any other Twitter tag is set.
+- This is for client-side rendering only. Crawlers that do not run JavaScript see only what is in `index.html`, so keep default tags there.
+
+## Docs
+
+- [README and API reference](https://github.com/umsungjun/react-head-safe/blob/main/README.md)
+- [Korean README](https://github.com/umsungjun/react-head-safe/blob/main/README.ko.md)
+- [Live demo](https://react-head-safe.vercel.app/)
+- [npm package](https://www.npmjs.com/package/react-head-safe)
