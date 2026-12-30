@@ -284,6 +284,26 @@ describe('ReactHeadSafe', () => {
       expect(metaTags[0].getAttribute('content')).toBe('summary_large_image');
     });
 
+    it('should replace index.html defaults written with the other attribute', () => {
+      // Both spellings are common in hand-written index.html files
+      document.head.insertAdjacentHTML(
+        'beforeend',
+        '<meta property="twitter:title" content="default"><meta name="og:title" content="default"><meta property="twitter:card" content="summary">'
+      );
+      render(<ReactHeadSafe ogTitle="Page title" />);
+
+      const contents = (key: string) =>
+        Array.from(
+          document.querySelectorAll(
+            `meta[name="${key}"], meta[property="${key}"]`
+          ),
+          (tag) => tag.getAttribute('content')
+        );
+      expect(contents('twitter:title')).toEqual(['Page title']);
+      expect(contents('og:title')).toEqual(['Page title']);
+      expect(contents('twitter:card')).toEqual(['summary_large_image']);
+    });
+
     it('should set both og and twitter tags together', () => {
       render(
         <ReactHeadSafe
