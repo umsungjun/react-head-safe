@@ -195,6 +195,8 @@ function updateLinkTag(rel: string, href: string): HTMLLinkElement {
  * Updates or creates a meta tag in the document head.
  * Removes every existing tag with the same identifier (case-insensitive) to
  * prevent duplicates, then returns the newly created element.
+ * Both `name` and `property` are checked: crawlers accept either, so a default
+ * such as `<meta property="twitter:title">` would otherwise stay as a duplicate.
  */
 function updateMetaTag(
   attribute: 'name' | 'property',
@@ -202,7 +204,9 @@ function updateMetaTag(
   content: string
 ): HTMLMetaElement {
   document
-    .querySelectorAll(`meta[${attribute}="${identifier}" i]`)
+    .querySelectorAll(
+      `meta[name="${identifier}" i], meta[property="${identifier}" i]`
+    )
     .forEach((tag) => tag.remove());
 
   const metaTag = document.createElement('meta');
